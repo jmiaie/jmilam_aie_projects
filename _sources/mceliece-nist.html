@@ -1,0 +1,191 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+html{overflow-y:scroll;background-color:#425880}
+body{font-family:"Noto Sans","Droid Sans","DejaVu Sans","Arial",sans-serif;line-height:1.5}
+tt,code{background-color:#f0f0f0;font-family:Consolas,Monaco,"Noto Sans Mono","DejaVu Sans Mono",monospace,sans-serif;font-size:1em;}
+pre{margin-left:3em}
+p,ul,ol,blockquote,pre{font-size:1.0em;line-height:1.6}
+li p{font-size:1.0em}
+blockquote p{font-size:1.0em}
+h1{font-size:1.5em}
+h2{font-size:1.3em}
+h3{font-size:1.0em}
+h1 a{text-decoration:none}
+table{border-collapse:collapse}
+th,td{border:1px solid black}
+table a{text-decoration:none}
+table tr{font-size:1.0em;line-height:1.6em}
+table tr{font-size:1.0em;line-height:1.5}
+
+#headline{display:block;margin:0;padding:0;color:#ffffff;font-weight:600;background-color:#425880}
+#headline .text{font-weight:800;font-size:1.0em}
+#headline input{display:none}
+#nav ul{margin:0;padding:0}
+#nav li{list-style-type:none;margin:0;padding:0}
+.navtop{padding-bottom:0.5em;font-weight:800;font-size:1.0em}
+.navtop{background-color:#425880;color:#ffffff}
+#nav .here{background-color:#425880;color:#ffffff}
+#nav .away{background-color:#425880;color:#ffffff}
+#nav .away a{text-decoration:none;display:block;color:#ffffff}
+#nav .away a:hover,.away a:active{text-decoration:underline}
+#hidemenu{visibility:hidden;display:none;overflow:hidden;position:fixed;top:0;left:0;height:100%;width:100%}
+
+.main{padding:5px}
+.main{background-color:#ffffff}
+.pagetitle{font-size:1.4em;font-weight:bold}
+@media only screen and (min-width:512px) {
+  .navtop{padding-top:5px}
+  #headline{top:0;margin:0;width:160px;height:100%;position:fixed;overflow:auto}
+  #headline .noselect{display:none}
+  #headline #nav{visibility:visible;display:block;width:auto;height:auto}
+  .main{margin-left:170px}
+  #headline #hidemenu{visibility:hidden}
+}
+@media not screen and (min-width:512px) {
+  #headline .noselect{-webkit-user-select:none;-ms-user-select:none;user-select:none;}
+  #headline #nav #navbot{visibility:hidden;position:fixed;top:0;left:-70%;z-index:2;transition:0.2s;margin:0;padding:0}
+  #headline input:checked ~ #nav #navbot{height:100%;position:fixed;top:0;left:0;visibility:visible;display:block;box-sizing:border-box;-moz-box-sizing:border-box;-webkit-box-sizing:border-box;vertical-align:center;font-size:1.0em;width:70%;overflow:auto}
+  #headline input:checked ~ #hidemenu{visibility:visible;display:block;background:black;opacity:0.3;z-index:1}
+}
+
+.links a:hover{text-decoration:underline}
+.links a:active{text-decoration:underline}
+.links img{width:200px;padding-left:1em}
+.links td{border:0px;padding-top:0.5em;padding-bottom:0.5em}
+
+</style>
+<title>
+Classic McEliece: NIST
+</title>
+</head>
+<body>
+<label id=headline>
+<input type=checkbox />
+<nav id=nav>
+<div class=navtop>
+<span class=noselect>≡</span>
+Classic McEliece</div>
+<ul id=navbot>
+<li class=away><a href=index.html>Intro</a>
+</li><li class=away><a href=comparison.html>Comparison</a>
+</li><li class=away><a href=impl.html>Implementation</a>
+</li><li class=away><a href=spec.html>Specification</a>
+</li><li class=here>NIST
+</li><li class=away><a href=iso.html>ISO</a>
+</li><li class=away><a href=papers.html>Papers</a>
+</li><li class=away><a href=talks.html>Talks</a>
+</li><li class=away><a href=people.html>People</a>
+</li><li class=away><a href=credits.html>Credits</a>
+</li></ul></nav>
+<div id=hidemenu></div>
+</label>
+<div class=main>
+<div class=pagetitle>Classic McEliece: NIST</div>
+<p>Classic McEliece was submitted in 2017 to NIST's
+<a href="https://csrc.nist.gov/projects/post-quantum-cryptography">Post-Quantum Cryptography Standardization Project</a>.
+In 2025, NIST delayed McEliece standardization,
+in particular writing
+"Concurrent standardization of Classic McEliece by NIST and ISO risks the creation of incompatible standards"
+and
+"After the ISO standardization process has been completed, NIST may consider developing a standard for Classic McEliece based on the ISO standard".
+There is a
+<a href="iso.html">separate page</a>
+regarding ISO.</p>
+<p>This page is organized in reverse chronological order.
+All documents listed below
+are from the Classic McEliece Team.
+The PDFs say Classic McEliece at the top;
+the email statements are labeled "on behalf of the Classic McEliece team" or similar.
+See also the separate list of many more
+<a href="papers.html">papers</a>
+from a variety of sources.</p>
+<h3>Latest postings</h3>
+<ul>
+<li><a href="mceliece-610-20260623.pdf">"Notes on recent speculation that a mceliece348864 key-recovery attack uses only 2<sup>610</sup> operations"</a>,
+  2025-06-23</li>
+<li><a href="mceliece-20251120.txt">Statement regarding the paper "You Only Decapsulate Once"</a>,
+  sent privately 2025-11-20 by email,
+  in response to a preprint sent privately 2025-11-13 by email;
+  posted here after the paper was posted</li>
+<li><a href="mceliece-529-20250417.pdf">"Notes on a recent claim that a mceliece348864 distinguisher uses only 2<sup>529</sup> operations"</a>,
+  2025-04-17</li>
+<li><a href="mceliece-20240816.txt">"Re: Structural analysis of McEliece asymptotically better than generic decoding"</a>,
+  2024-08-16</li>
+</ul>
+<h3>Round-4 downloads (2022-10-23)</h3>
+<ul>
+<li>Submission overview: <a href="nist/mceliece-submission-20221023.pdf"><code>mceliece-submission-20221023.pdf</code></a></li>
+<li>Cryptosystem specification: <a href="mceliece-spec-20221023.pdf"><code>mceliece-spec-20221023.pdf</code></a></li>
+<li>Design rationale: <a href="mceliece-rationale-20221023.pdf"><code>mceliece-rationale-20221023.pdf</code></a></li>
+<li>Guide for security reviewers: <a href="mceliece-security-20221023.pdf"><code>mceliece-security-20221023.pdf</code></a></li>
+<li>Guide for implementors: <a href="mceliece-impl-20221023.pdf"><code>mceliece-impl-20221023.pdf</code></a></li>
+<li>Description of modifications from round 3 to round 4: <a href="nist/mceliece-mods3-20221023.pdf"><code>mceliece-mods3-20221023.pdf</code></a></li>
+<li>What plaintext confirmation means: <a href="mceliece-pc-20221023.pdf"><code>mceliece-pc-20221023.pdf</code></a></li>
+<li><a href="nist/mceliece-20221023.tar.gz">Round-4 submission package</a>.
+  Includes all of the above,
+  and implementations (at submission time).</li>
+<li><a href="nist/mceliece-kat-20221023.tar.gz">KAT files accompanying round-4 submission package</a>.</li>
+</ul>
+<h3>Postings during round 3</h3>
+<ul>
+<li><a href="mceliece-20230224.txt">"Re: Question on Classic McEliece definition of FixedWeight"</a>,
+  2023-02-24</li>
+<li><a href="mceliece-20220606.txt">"ROUND 3 OFFICIAL COMMENT: Classic McEliece"</a>,
+  2022-06-06</li>
+<li><a href="mceliece-20211119.txt">"ROUND 3 OFFICIAL COMMENT: Classic McEliece"</a>,
+  2021-11-19</li>
+<li><a href="mceliece-20210629.txt">"Re: ROUND 3 OFFICIAL COMMENT: Classic McEliece"</a>,
+  2021-06-29</li>
+<li><a href="mceliece-20201205.txt">"Re: Rationale for Benes in Classic McEliece"</a>,
+  2020-12-05</li>
+<li><a href="mceliece-20201119.txt">"Re: ROUND 3 OFFICIAL COMMENT: Classic McEliece"</a>,
+  2020-11-19</li>
+</ul>
+<h3>Round-3 downloads (2020-10-10)</h3>
+<ul>
+<li>"Supporting Documentation" describing the round-3 submission:
+  <a href="nist/mceliece-20201010.pdf"><code>mceliece-20201010.pdf</code></a></li>
+<li>Description of modifications from round 2 to round 3:
+  <a href="nist/mceliece-20201010-mods2.pdf"><code>mceliece-20201010-mods2.pdf</code></a></li>
+<li><a href="nist/mceliece-20201010.tar.gz">Round-3 submission package</a>.
+  Includes "Supporting Documentation" (as <code>doc.pdf</code>),
+  description of modifications (as <code>mods2.pdf</code>),
+  and implementations (at submission time).</li>
+<li><a href="nist/mceliece-kat-20201010.tar.gz">KAT files accompanying round-3 submission package</a>.</li>
+</ul>
+<h3>Postings during round 2</h3>
+<ul>
+<li><a href="mceliece-20200803.txt">Re: [pqc-forum] A question on the keypair generation of Classic McEliece</a>,
+  2020-08-03</li>
+<li><a href="mceliece-20200527.txt">Re: ROUND 2 OFFICIAL COMMENT: Classic McEliece</a>,
+  2020-05-27</li>
+</ul>
+<h3>Round-2 downloads (2019-03-31)</h3>
+<ul>
+<li>"Supporting Documentation" describing the round-2 submission:
+  <a href="nist/mceliece-20190331.pdf"><code>mceliece-20190331.pdf</code></a></li>
+<li>Description of modifications from round 1 to round 2:
+  <a href="nist/mceliece-20190331-mods.pdf"><code>mceliece-20190331-mods.pdf</code></a></li>
+<li><a href="nist/mceliece-20190331.tar.gz">Round-2 submission package</a>.
+  Includes "Supporting Documentation" (as <code>doc.pdf</code>),
+  description of modifications (as <code>mods.pdf</code>),
+  and implementations (at submission time).</li>
+<li><a href="nist/mceliece-kat-20190331.tar.gz">KAT files accompanying round-2 submission package</a>.</li>
+</ul>
+<h3>Round-1 downloads (2017-11-29)</h3>
+<ul>
+<li>"Supporting Documentation" describing the round-1 submission:
+  <a href="nist/mceliece-20171129.pdf"><code>mceliece-20171129.pdf</code></a></li>
+<li><a href="nist/mceliece-20171129.tar.gz">Round-1 submission package</a>.
+  Includes "Supporting Documentation" (as <code>doc.pdf</code>),
+  implementations (at submission time),
+  and KATs.</li>
+</ul><hr><font size=1><b>Version:</b>
+This is version 2026.06.23 of the "NIST" web page.
+</font>
+</div>
+</body>
+</html>

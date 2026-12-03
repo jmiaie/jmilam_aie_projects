@@ -1,0 +1,440 @@
+ 1              NIST Special Publication 800
+ 2                    NIST SP 800-230 ipd
+
+ 3   Additional SLH-DSA Parameter Sets
+ 4       for Limited-Signature Use Cases
+ 5                                           Initial Public Draft
+
+
+
+
+ 6                                                 Quynh Dang
+ 7                                                Dustin Moody
+
+
+
+
+ 8                 This publication is available free of charge from:
+ 9                  https://doi.org/10.6028/NIST.SP.800-230.ipd
+
+
+
+
+10
+11                                            NIST Special Publication 800
+12                                                  NIST SP 800-230 ipd
+
+13             Additional SLH-DSA Parameter Sets
+14                 for Limited-Signature Use Cases
+15                                                                                  Initial Public Draft
+
+
+
+16                                                                Quynh Dang 1 , Dustin Moody 1
+
+        1
+17          Computer Security Division, Information Technology Laboratory, NIST, Gaithersburg, Maryland, USA
+
+
+
+
+18                                                    This publication is available free of charge from:
+19                                                     https://doi.org/10.6028/NIST.SP.800-230.ipd
+
+
+
+
+                                                                                             April 2026
+
+
+20
+
+
+
+
+21                                                                             U.S. Department of Commerce
+22                                                                                 Howard Lutnick, Secretary
+23                                                              National Institute of Standards and Technology
+24   Craig Burkhardt, Acting Under Secretary of Commerce for Standards and Technology and Acting NIST Director
+     NIST SP 800-230 ipd (Initial Public Draft)                                Additional SLH-DSA Parameter Sets
+     April 2026                                                                    for Limited-Signature Use Cases
+
+
+
+25   NIST Technical Series Publications: https://www.nist.gov/nist-research-library/nist-publications
+
+
+26     SP 800 Series
+27     The Special Publication 800-series reports on ITL’s research, guidelines, and outreach efforts in information
+28     system security, and its collaborative activities with industry, government, and academic organizations.
+
+
+29     Authority
+30     This publication has been developed by NIST in accordance with its statutory responsibilities under
+31     the Federal Information Security Modernization Act (FISMA) of 2014, 44 U.S.C § 3551 et seq., Public
+32     Law (P.L.) 113-283. NIST is responsible for developing information security standards and guidelines,
+33     including minimum requirements for federal information systems, but such standards and guidelines
+34     shall not apply to national security systems without the express approval of appropriate federal officials
+35     exercising policy authority over such systems. This guideline is consistent with the requirements of the
+36     Office of Management and Budget (OMB) Circular A-130.
+37     Nothing in this publication should be taken to contradict the standards and guidelines made mandatory
+38     and binding on federal agencies by the Secretary of Commerce under statutory authority. Nor should
+39     these guidelines be interpreted as altering or superseding the existing authorities of the Secretary
+40     of Commerce, Director of the OMB, or any other federal official. This publication may be used by
+41     nongovernmental organizations on a voluntary basis and is not subject to copyright in the United States.
+42     Attribution would, however, be appreciated by NIST.
+
+
+43     Reports on Computer Systems Technology
+44     The Information Technology Laboratory (ITL) at the National Institute of Standards and Technology
+45     (NIST) promotes the U.S. economy and public welfare by providing technical leadership for the Nation’s
+46     measurement and standards infrastructure. ITL develops tests, test methods, reference data, proof
+47     of concept implementations, and technical analyses to advance the development and productive use
+48     of information technology. ITL’s responsibilities include the development of management, administrative,
+49     technical, and physical standards and guidelines for the cost-effective security and privacy of other than
+50     national security-related information in federal information systems.
+
+
+51     References to Other Publications
+52     There may be references in this publication to other publications currently under development by NIST
+53     in accordance with its assigned statutory responsibilities. The information in this publication, including
+54     concepts and methodologies, may be used by federal agencies even before the completion of such
+55     companion publications. Thus, until each publication is completed, current requirements, guidelines, and
+56     procedures, where they exist, remain operative. For planning and transition purposes, federal agencies
+57     may wish to closely follow the development of these new publications by NIST.
+58     Organizations are encouraged to review all draft publications during public comment periods and provide
+59     feedback to NIST. Many NIST cybersecurity publications, other than the ones noted above, are available
+60     at https://csrc.nist.gov/publications
+61   Non-Endorsement Disclaimer
+62   Certain equipment, instruments, software, or materials, commercial or non-commercial, are identified
+63   in this paper in order to specify the experimental procedure adequately. Such identification does not
+64   imply recommendation or endorsement of any product or service by NIST, nor does it imply that the
+65   materials or equipment identified are necessarily the best available for the purpose.
+
+
+66   Call for Patent Claims
+67   This public review includes a call for information on essential patent claims (claims whose use would
+68   be required for compliance with the guidance or requirements in this Information Technology Laboratory
+69   (ITL) draft publication). Such guidance and/or requirements may be directly stated in this ITL
+70   Publication or by reference to another publication. This call also includes disclosure, where known,
+71   of the existence of pending U.S. or foreign patent applications relating to this ITL draft publication
+72   and of any relevant unexpired U.S. or foreign patents.
+73   ITL may require from the patent holder, or a party authorized to make assurances on its behalf, in
+74   written or electronic form, either:
+75       1. assurance in the form of a general disclaimer to the effect that such party does not hold and
+76          does not currently intend holding any essential patent claim(s); or
+77       2. assurance that a license to such essential patent claim(s) will be made available to applicants
+78          desiring to utilize the license for the purpose of complying with the guidance or requirements in
+79          this ITL draft publication either:
+80              (a) under reasonable terms and conditions that are demonstrably free of any unfair discrimi­
+81                  nation; or
+82              (b) without compensation and under reasonable terms and conditions that are demonstrably
+83                  free of any unfair discrimination.
+84   Such assurance shall indicate that the patent holder (or third party authorized to make assurances on
+85   its behalf) will include in any documents transferring ownership of patents subject to the assurance,
+86   provisions sufficient to ensure that the commitments in the assurance are binding on the transferee,
+87   and that the transferee will similarly include appropriate provisions in the event of future transfers with
+88   the goal of binding each successor-in-interest.
+89   The assurance shall also indicate that it is intended to be binding on successors-in-interest regardless of
+90   whether such provisions are included in the relevant transfer documents.
+91   Such statements should be addressed to: SP800-230-comments@nist.gov
+
+
+
+
+                                                         D
+      NIST SP 800-230 ipd (Initial Public Draft)                          Additional SLH-DSA Parameter Sets
+      April 2026                                                              for Limited-Signature Use Cases
+
+
+
+ 92   Publication History
+ 93   Approved by the NIST Editorial Review Board on YYYY-MM-DD [Will be added to final publication.].
+ 94
+
+
+
+
+ 95   Suggested Citation
+ 96   Quynh Dang, Dustin Moody (2026). Additional SLH-DSA Parameter Sets
+ 97   for Limited-Signature Use Cases. (National Institute of Standards and Technology, Gaithersburg, MD) NIST
+ 98   Special Publication 800 (SP) NIST 800-230 ipd (Initial Public Draft). DOI:10.6028/NIST.SP.800-230.ipd
+
+
+ 99   Author Names and ORCID Identifiers
+100   Quynh Dang (0009-0005-9801-6805); Dustin Moody (0000-0002-4868-6684).
+
+
+
+
+101   Additional Information
+102   Additional information about this publication, including related content, potential updates, and document
+103   history, is available at https://csrc.nist.gov/pubs/sp/800/230/ipd.
+
+
+
+
+104   Public Comments Period: April 13, 2026 – June 12, 2026
+105   Public Comments Contact: SP800-230-comments@nist.gov
+
+106   All comments are subject to release under the Freedom of Information Act (FOIA)
+      NIST SP 800-230 ipd (Initial Public Draft)                      Additional SLH-DSA Parameter Sets
+      April 2026                                                          for Limited-Signature Use Cases
+
+
+
+107   Abstract
+
+108   This Special Publication serves as a technical extension of FIPS 205, the specification for
+109   the Stateless Hash-based Digital Signature Algorithm (SLH-DSA). While standard SLH-DSA
+110   parameter sets are designed to maintain full security for up to 264 signatures, the resulting
+111   signature sizes and/or verification times are undesirable or prohibitive for certain applications.
+112   To address these performance constraints, this document specifies six additional SLH-DSA
+113   parameter sets for security levels 1, 3, and 5. These new variants are specifically tailored for
+114   use cases that require fast verification and reduced signature sizes, such as the signing of
+115   software, firmware, and digital certificates. These optimizations are achieved by establishing a
+116   strict limit of 224 signatures per signing key. Because of this operational limit, these parameter
+117   sets are not approved for general-purpose use, and users must perform a thorough evaluation
+118   to ensure that the signature limit is never exceeded during any signing key’s lifetime.
+
+
+119   Keywords
+
+120   cryptography; digital signatures; FIPS 205; hash-based signatures; post-quantum; post-
+121   quantum digital signatures; public-key cryptography; SLH-DSA; SPHINCS+ ; stateless hash-
+122   based signatures.
+
+
+
+
+                                                      i
+      NIST SP 800-230 ipd (Initial Public Draft)                    Additional SLH-DSA Parameter Sets
+      April 2026                                                        for Limited-Signature Use Cases
+
+
+
+123                                       Table of Contents
+
+124       Abstract . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        i
+125       List of Tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       ii
+126       Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          ii
+127       Note to the Reviewers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        ii
+
+128   1. Introduction                                                                                1
+
+129   2. Six Additional SLH-DSA Parameter Sets                                                       1
+130      2.1. SLH-DSA Parameter Sets at 224 Signatures Limit Per Signing Key . . . . .               2
+
+131   3. Usage and Security Requirements                                                             3
+
+132   References                                                                                     3
+
+133   Appendix A. Acronyms                                                                           4
+
+
+
+134                                           List of Tables
+
+135   Table 1. SLH-DSA parameter sets at 224 signature limit per signing key. The
+136       parameters 𝑛, ℎ, 𝑑, ℎ′ , 𝑎, 𝑘, 𝑙𝑔𝑤 , 𝑚 are defined in Section 11 of FIPS 205. . . .        2
+
+
+
+137   Acknowledgments
+
+138   The authors thank the cryptographic community for their insights regarding the design and
+139   security analysis of these limited-signature SLH-DSA parameter sets. The authors also thank
+140   the other NIST PQC team members for their input and specially John Kelsey for his insights.
+
+
+
+141   Note to the Reviewers
+
+142   NIST requests feedback on the suitability of these six additional SLH-DSA parameter sets.
+143   These variants are specifically tailored for applications that require fast verification and
+144   reduced signature sizes, such as signing software, firmware, and digital certificates. While
+
+
+
+
+                                                     ii
+      NIST SP 800-230 ipd (Initial Public Draft)                   Additional SLH-DSA Parameter Sets
+      April 2026                                                       for Limited-Signature Use Cases
+
+
+
+145   these optimizations are achieved by establishing a strict limit of 224 signatures per signing
+146   key, they offer significant performance advantages for those specific use cases.
+
+147   Reviewers are encouraged to evaluate whether the operational requirements (e.g., assessing
+148   the number of signing devices and the frequency of signature generation) are sufficient to
+149   prevent exceeding the limit during any signing key’s lifetime.
+
+
+
+
+                                                   iii
+      NIST SP 800-230 ipd (Initial Public Draft)                     Additional SLH-DSA Parameter Sets
+      April 2026                                                         for Limited-Signature Use Cases
+
+
+
+150   1.     Introduction
+
+151   Federal Information Processing Standards Publication (FIPS) 205 [1] specifies the Stateless
+152   Hash-based Digital Signature Algorithm (SLH-DSA), which is a mechanism derived from the
+153   SPHINCS+ submission to the NIST Post-Quantum Cryptography (PQC) Standardization
+154   Project. SLH-DSA is designed to provide digital signatures that are secure against potential
+155   future attacks by quantum computers, which would render many current public-key algorithms
+156   obsolete.
+
+157   One of the primary advantages of SLH-DSA is that it is “stateless,” meaning it does not
+158   require the signer to maintain a record of the number of previously generated signatures to
+159   ensure security. To achieve this while maintaining full security for up to 264 signatures per
+160   private key, the algorithm utilizes a large number of few-time signature keys. However, this
+161   high signature capacity results in significant performance trade-offs; for instance, the smallest
+162   signature sizes for security levels 1, 3, and 5 in the standard are 7, 856, 16, 224, and 29, 792
+163   bytes, respectively.
+
+164   For many use cases of transmitting and verifying the digital signatures of firmware, software,
+165   and digital certificates, those signature sizes and/or their associated verification times are
+166   highly undesirable. This Special Publication (SP) addresses these constraints by specifying
+167   six new variants of SLH-DSA that are optimized for fast verification and reduced signature
+168   sizes. These improvements are made possible by establishing a lower limit of 224 signatures
+169   per signing key.
+
+170   The plan to standardize these six parameter sets is based on extensive research and community
+171   feedback [2–5]. Because of the 224 signature limit, these parameter sets are specifically
+172   tailored for signing software, firmware, and certificates. To ensure the continued security of
+173   these variants, users must perform a thorough evaluation of their specific use case to ensure
+174   that the limit is never exceeded while considering additional factors, such as the number of
+175   devices sharing a signing key, signature generation frequency, and the intended operational
+176   lifespan of the key.
+
+177   NIST may specify more parameter sets in the future if new needs arise.
+
+
+
+178   2.     Six Additional SLH-DSA Parameter Sets
+
+179   This section introduces and approves six additional SLH-DSA parameter sets categorized
+180   across three distinct security categories: 1, 3, and 5. These parameter sets are specifically
+
+
+                                                     1
+      NIST SP 800-230 ipd (Initial Public Draft)                       Additional SLH-DSA Parameter Sets
+      April 2026                                                           for Limited-Signature Use Cases
+
+
+
+181   designed for environments in which a signature limit of 224 per signing key is acceptable. To
+182   achieve the desired performance optimizations for these use cases, this publication expands
+183   upon the parameter definitions found in Section 11 of FIPS 205. Specifically, the Winternitz
+184   parameter 𝑤 is adjusted such that 𝑤 = 4 (𝑙𝑔𝑤 = 2) for security levels 1 and 5, and 𝑤 = 8
+185   (𝑙𝑔𝑤 = 3) for security level 3, which differs from 𝑤 = 16 (𝑙𝑔𝑤 = 4) utilized in FIPS 205.
+186   These modifications allow for a strategic balance between signature size and verification
+187   speed.
+
+
+188   2.1.    SLH-DSA Parameter Sets at 224 Signatures Limit Per Signing
+189           Key
+
+190   The following six SLH-DSA parameter sets listed in Table 1 provide a specialized alternative
+191   to the parameter sets found in Section 11 of FIPS 205. These optimized variants achieve
+192   their performance gains by restricting the total number of signatures generated by a single
+193   private key to a maximum of 224 signatures.
+
+194   The trade-off for these performance benefits is a relatively slower signing process compared to
+195   the FIPS 205 parameter sets. Consequently, these parameters are best suited for ”sign-once,
+196   verify-many” and other scenarios in which the computational cost of signing is less critical than
+197   the efficiency of the verification on end-user devices. Each parameter set is categorized into
+198   security levels 1, 3, or 5 to match the security strength requirements of different applications.
+199   Implementers should note that these specific configurations utilize adjusted Winternitz values,
+200   specifically 𝑤 = 4 or 𝑤 = 8.
+
+                                                                                 security    pk        sig
+                                        𝑛     ℎ    𝑑   ℎ′   𝑎    𝑘    𝑙𝑔𝑤   𝑚    category   bytes     bytes
+        SLH-DSA-SHA2-128-24
+                                       16    22    1   22   24   6     2    21      1         32      3,856
+       SLH-DSA-SHAKE-128-24
+
+        SLH-DSA-SHA2-192-24
+                                       24    21    1   21   25   9     3    32      3         48      7,752
+       SLH-DSA-SHAKE-192-24
+
+        SLH-DSA-SHA2-256-24
+                                       32    21    1   21   25   12    2    41      5         64     14,944
+       SLH-DSA-SHAKE-256-24
+
+      Table 1: SLH-DSA parameter sets at 224 signature limit per signing key. The parameters
+      𝑛, ℎ, 𝑑, ℎ′ , 𝑎, 𝑘, 𝑙𝑔𝑤 , 𝑚 are defined in Section 11 of FIPS 205.
+
+
+
+
+                                                        2
+      NIST SP 800-230 ipd (Initial Public Draft)                      Additional SLH-DSA Parameter Sets
+      April 2026                                                          for Limited-Signature Use Cases
+
+
+
+201   3.     Usage and Security Requirements
+
+202   The six parameter sets specified in this publication are specifically designed for applications
+203   that require high-performance verification and/or reduced signature sizes, such as signing
+204   software, firmware, and digital certificates. These optimizations are achieved by establishing a
+205   restricted signature limit. To maintain the intended security strength, it is a strict requirement
+206   that no more than 224 signatures are generated using a single signing key. Because the
+207   security of these parameters depends entirely on adhering to this limit, users must perform a
+208   rigorous and complete evaluation of the operational environment for each signing key. This
+209   assessment should account for several critical factors, including the number of physical or
+210   virtual devices that share the same signing key, the maximum potential speed of each signing
+211   operation, the projected frequency of signature generation across all devices, and the total
+212   anticipated operational lifespan of the key. If an application’s requirements or operational
+213   controls cannot guarantee that the 224 signature limit will be respected, the parameter sets
+214   specified in this document must not be used.
+
+215   To improve signing performance, an implementation may optionally cache some specific levels
+216   (a part) of the SLH-DSA hypertree or the whole hypertree. The storage of these cached
+217   values is permissible and does not affect the security properties of the algorithm.
+
+
+
+218   References
+
+      [1] National Institute of Standards and Technology (2024) Stateless hash-based digital sig­
+          nature standard, (U.S. Department of Commerce, Washington, DC), Federal Information
+          Processing Standards Publication (FIPS) 205. https://doi.org/10.6028/NIST.FIPS.205.
+      [2] Kölbl S, Philipoom J (2022) A note on SPHINCS+ parameter sets, Cryptology ePrint
+          Archive, Paper 2022/1725. Available at https://eprint.iacr.org/2022/1725.
+      [3] Fluhrer S, Dang Q (2024) Smaller sphincs+ , Cryptology ePrint Archive, Paper 2024/018.
+          Available at https://eprint.iacr.org/2024/018.
+      [4] Fenner C (2025) NIST requests feedback on additional SLH-DSA (Sphincs+) parameter
+          set(s), NIST PQC Forum (Google Group). Accessed: 2026-03-16 Available at https:
+          //groups.google.com/a/list.nist.gov/g/pqc-forum/c/vtMTuE_3u-0/m/ZRjih8F9DAAJ.
+      [5] Fenner C (2025) slh-dsa-rls: Tool to search the parameter space for SLH-DSA, A
+          Github.com repository. Accessed: 2026-03-16 Available at https://github.com/chrisfenn
+          er/slh-dsa-rls.
+
+
+
+
+                                                      3
+      NIST SP 800-230 ipd (Initial Public Draft)               Additional SLH-DSA Parameter Sets
+      April 2026                                                   for Limited-Signature Use Cases
+
+
+
+219   Appendix A              Acronyms
+
+220   SLH-DSA: stateless hash-based digital signature algorithm
+221   FIPS: Federal Information Processing Standards
+222   SP: Special Publication
+223   SPHINCS+ : Stateless Practical Hash-based Incredibly Nice Cryptographic Signature Plus
+224
+
+
+
+
+                                                   4
+

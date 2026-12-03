@@ -1,0 +1,140 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+html{overflow-y:scroll;background-color:#425880}
+body{font-family:"Noto Sans","Droid Sans","DejaVu Sans","Arial",sans-serif;line-height:1.5}
+tt,code{background-color:#f0f0f0;font-family:Consolas,Monaco,"Noto Sans Mono","DejaVu Sans Mono",monospace,sans-serif;font-size:1em;}
+pre{margin-left:3em}
+p,ul,ol,blockquote,pre{font-size:1.0em;line-height:1.6}
+li p{font-size:1.0em}
+blockquote p{font-size:1.0em}
+h1{font-size:1.5em}
+h2{font-size:1.3em}
+h3{font-size:1.0em}
+h1 a{text-decoration:none}
+table{border-collapse:collapse}
+th,td{border:1px solid black}
+table a{text-decoration:none}
+table tr{font-size:1.0em;line-height:1.6em}
+table tr{font-size:1.0em;line-height:1.5}
+
+#headline{display:block;margin:0;padding:0;color:#ffffff;font-weight:600;background-color:#425880}
+#headline .text{font-weight:800;font-size:1.0em}
+#headline input{display:none}
+#nav ul{margin:0;padding:0}
+#nav li{list-style-type:none;margin:0;padding:0}
+.navtop{padding-bottom:0.5em;font-weight:800;font-size:1.0em}
+.navtop{background-color:#425880;color:#ffffff}
+#nav .here{background-color:#425880;color:#ffffff}
+#nav .away{background-color:#425880;color:#ffffff}
+#nav .away a{text-decoration:none;display:block;color:#ffffff}
+#nav .away a:hover,.away a:active{text-decoration:underline}
+#hidemenu{visibility:hidden;display:none;overflow:hidden;position:fixed;top:0;left:0;height:100%;width:100%}
+
+.main{padding:5px}
+.main{background-color:#ffffff}
+.pagetitle{font-size:1.4em;font-weight:bold}
+@media only screen and (min-width:512px) {
+  .navtop{padding-top:5px}
+  #headline{top:0;margin:0;width:160px;height:100%;position:fixed;overflow:auto}
+  #headline .noselect{display:none}
+  #headline #nav{visibility:visible;display:block;width:auto;height:auto}
+  .main{margin-left:170px}
+  #headline #hidemenu{visibility:hidden}
+}
+@media not screen and (min-width:512px) {
+  #headline .noselect{-webkit-user-select:none;-ms-user-select:none;user-select:none;}
+  #headline #nav #navbot{visibility:hidden;position:fixed;top:0;left:-70%;z-index:2;transition:0.2s;margin:0;padding:0}
+  #headline input:checked ~ #nav #navbot{height:100%;position:fixed;top:0;left:0;visibility:visible;display:block;box-sizing:border-box;-moz-box-sizing:border-box;-webkit-box-sizing:border-box;vertical-align:center;font-size:1.0em;width:70%;overflow:auto}
+  #headline input:checked ~ #hidemenu{visibility:visible;display:block;background:black;opacity:0.3;z-index:1}
+}
+
+.links a:hover{text-decoration:underline}
+.links a:active{text-decoration:underline}
+.links img{width:200px;padding-left:1em}
+.links td{border:0px;padding-top:0.5em;padding-bottom:0.5em}
+
+</style>
+<title>
+Classic McEliece: ISO
+</title>
+</head>
+<body>
+<label id=headline>
+<input type=checkbox />
+<nav id=nav>
+<div class=navtop>
+<span class=noselect>≡</span>
+Classic McEliece</div>
+<ul id=navbot>
+<li class=away><a href=index.html>Intro</a>
+</li><li class=away><a href=comparison.html>Comparison</a>
+</li><li class=away><a href=impl.html>Implementation</a>
+</li><li class=away><a href=spec.html>Specification</a>
+</li><li class=away><a href=nist.html>NIST</a>
+</li><li class=here>ISO
+</li><li class=away><a href=papers.html>Papers</a>
+</li><li class=away><a href=talks.html>Talks</a>
+</li><li class=away><a href=people.html>People</a>
+</li><li class=away><a href=credits.html>Credits</a>
+</li></ul></nav>
+<div id=hidemenu></div>
+</label>
+<div class=main>
+<div class=pagetitle>Classic McEliece: ISO</div>
+<p>ISO standardized Classic McEliece in June 2026.
+The ISO standard is compatible with the
+<a href="spec.html">official specification</a>
+from the Classic McEliece team.
+The ISO standard includes the following parameter sets:</p>
+<ul>
+<li><code>mceliece460896</code></li>
+<li><code>mceliece460896f</code></li>
+<li><code>mceliece460896pc</code></li>
+<li><code>mceliece460896pcf</code></li>
+<li><code>mceliece6688128</code></li>
+<li><code>mceliece6688128f</code></li>
+<li><code>mceliece6688128pc</code></li>
+<li><code>mceliece6688128pcf</code></li>
+<li><code>mceliece6960119</code></li>
+<li><code>mceliece6960119f</code></li>
+<li><code>mceliece6960119pc</code></li>
+<li><code>mceliece6960119pcf</code></li>
+<li><code>mceliece8192128</code></li>
+<li><code>mceliece8192128f</code></li>
+<li><code>mceliece8192128pc</code></li>
+<li><code>mceliece8192128pcf</code></li>
+</ul>
+<p>The Classic McEliece team recommends the <code>mceliece6*</code> sizes for long-term security.</p>
+<h3 id="history">History</h3>
+<p><a href="https://web.archive.org/web/20230401090854/https://secdev.ieee.org/wp-content/uploads/2022/10/LaMacchia-Keynote-IEEESecDev2022.pdf">October 2022 slides from Microsoft</a>
+said that ISO/IEC JTC1/SC27/WG2 had solicited
+"comments on proposed inclusion of FrodoKEM, Classic McEliece, and CRYSTALS-Kyber"
+in ISO/IEC standards.</p>
+<p>The Classic McEliece team
+prepared a document
+<a href="iso-mceliece-20230419.pdf"><code>iso-mceliece-20230419.pdf</code></a>
+as a draft of a potential ISO McEliece standard.
+The team released the document to the public for comments.</p>
+<p>As per ISO's rule that
+"Whenever possible,
+requirements shall be expressed in terms of performance
+rather than design or descriptive characteristics",
+this document specified the mathematical functions being computed,
+without constraining how the functions are computed.</p>
+<p>For post-quantum applications,
+ISO asked cryptosystems to provide at least 128 bits of security in the "quantum model".
+ISO's quantum model assumes a square-root speedup from Grover search,
+so asking for 128 bits of security in that model
+is much more stringent than asking for at least 128 bits of pre-quantum security.
+The draft specified only the <code>mceliece6*</code> and <code>mceliece8*</code> parameter sets.
+On the other hand,
+the speedup from Grover search is well known to be limited by the latency of an attack.
+ISO decided to also standardize <code>mceliece4*</code>.</p><hr><font size=1><b>Version:</b>
+This is version 2026.06.15 of the "ISO" web page.
+</font>
+</div>
+</body>
+</html>
