@@ -1,0 +1,16 @@
+{
+  "name": "QuantumHybrid Hash Testnet",
+  "chain": "QH",
+  "rpc": [],
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "QHT",
+    "symbol": "QHT",
+    "decimals": 9
+  },
+  "infoURL": "https://PLACEHOLDER-INFO-URL.example",
+  "shortName": "qh-hash",
+  "chainId": 48002,
+  "networkId": 48002,
+  "status": "incubating"
+}

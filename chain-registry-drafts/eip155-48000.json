@@ -1,0 +1,16 @@
+{
+  "name": "QuantumHybrid Mainnet",
+  "chain": "QH",
+  "rpc": [],
+  "faucets": [],
+  "nativeCurrency": {
+    "name": "QHT",
+    "symbol": "QHT",
+    "decimals": 9
+  },
+  "infoURL": "https://PLACEHOLDER-INFO-URL.example",
+  "shortName": "qh",
+  "chainId": 48000,
+  "networkId": 48000,
+  "status": "incubating"
+}
